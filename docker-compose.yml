@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: canals-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: canals
+      POSTGRES_PASSWORD: canals
+      POSTGRES_DB: canals
+    ports:
+      - "5432:5432"
+    volumes:
+      - canals-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U canals -d canals"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  canals-pgdata:
